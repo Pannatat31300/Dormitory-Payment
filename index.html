@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ระบบชำระค่าหอพัก</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- เพิ่ม style ตรงนี้ -->
+  <style>
+    .title {
+      font-size: 24px;   /* ปรับเล็กลงตรงนี้ได้ */
+    }
+  </style>
+</head>
+<body>
+
+<!-- หน้า "ก่อน Login" -->
+<div class="box" id="guest">
+  <h1 class="title">ระบบแจ้งเตือนและชำระค่าหอพัก</h1>
+  <p>กรุณาเข้าสู่ระบบเพื่อดูข้อมูลการชำระเงิน</p>
+  <input type="text" id="name" placeholder="ชื่อผู้ใช้">
+  <br><br>
+  <button onclick="login()">เข้าสู่ระบบ</button>
+</div>
+
+<!-- หน้า "หลัง Login" -->
+<div class="box" id="member" style="display:none;">
+  <h2>ข้อมูลการชำระเงิน</h2>
+  <p><b>ชื่อ:</b> <span id="username"></span></p>
+  <p><b>กำหนดชำระ:</b> 31 มกราคม 2568</p>
+  <p><b>จำนวนเงิน:</b> 3,500 บาท</p>
+
+  <h3>สแกน QR เพื่อชำระเงิน</h3>
+  <img src="qr.png" width="200">
+  <br><br>
+  <button onclick="logout()">ออกจากระบบ</button>
+</div>
+
+<script>
+  const user = sessionStorage.getItem("user");
+
+  if(user){
+    showMember(user);
+  }
+
+  function login(){
+    const name = document.getElementById("name").value;
+    if(name !== ""){
+      sessionStorage.setItem("user", name);
+      showMember(name);
+    } else {
+      alert("กรุณากรอกชื่อผู้ใช้");
+    }
+  }
+
+  function showMember(name){
+    document.getElementById("guest").style.display = "none";
+    document.getElementById("member").style.display = "block";
+    document.getElementById("username").innerText = name;
+  }
+
+  function logout(){
+    sessionStorage.clear();
+    location.reload();
+  }
+</script>
+
+</body>
+</html>
